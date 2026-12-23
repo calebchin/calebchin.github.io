@@ -1,0 +1,147 @@
+/* Site additions on top of the Clarity Template by Shikun Liu (https://shikun.io/projects/clarity).
+   This modified design is shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). */
+
+/* Markdown emits plain <p>; give it Clarity's p.text look */
+div.container.blog p:not(.caption):not(.author):not(.abstract) {
+  padding: 1.5vh 0;
+  font-family: Charter, serif;
+}
+
+/* Keep bullets inside the column and indent nested Markdown lists */
+div.container.blog.main ul { padding-left: 1.25em; }
+div.container.blog.main ul ul { margin: 0.2em 0 0.4em; }
+
+:root {
+  --ink: #353535;
+  --muted: #6b6b6b;
+  --accent: #2f5d1e; /* the dot under the current page */
+  --chip: #ececec;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Header: page links left, social icons right */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding-top: 5vh;
+  padding-bottom: 5vh;
+}
+.site-nav, .site-social { display: flex; flex-wrap: wrap; gap: 0.5rem 2.75rem; }
+.site-social { gap: 2rem; }
+.site-nav a, .site-social a {
+  font-family: Poppins, sans-serif;
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+}
+.site-nav a { font-size: 1.05rem; }
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.65rem;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.site-social a { font-size: 1.35rem; }
+.site-social a:hover { color: var(--accent); }
+
+/* Hero: greeting + intro on the left, photo on the right */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 4vw;
+  align-items: start;
+  padding-top: 12vh;
+  padding-bottom: 8vh;
+}
+.hero-text { max-width: 34rem; }
+.hero .hero-title {
+  font-family: Poppins, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+.hero .hero-role {
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+.hero-text p {
+  font-family: Poppins, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 0 0 2rem;
+}
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.3rem;
+  border-radius: 12px;
+  background: var(--chip);
+  color: var(--ink);
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  text-decoration: none;
+}
+.hero-button:hover { background: #e0e0e0; }
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+/* Match the left/right edges of Clarity's section column (div.container.blog.main) */
+.site-header, .hero { padding-left: 6vw; padding-right: 6vw; }
+@media (min-width: 769px)  { .site-header, .hero { padding-left: 15vw; padding-right: 15vw; } }
+@media (min-width: 992px)  { .site-header, .hero { padding-left: 20vw; padding-right: 20vw; } }
+@media (min-width: 1200px) { .site-header, .hero { padding-left: 24vw; padding-right: 24vw; } }
+@media (min-width: 1600px) { .site-header, .hero { padding-left: 27vw; padding-right: 27vw; } }
+@media (min-width: 2000px) { .site-header, .hero { padding-left: 30vw; padding-right: 30vw; } }
+@media (min-width: 2400px) { .site-header, .hero { padding-left: 32vw; padding-right: 32vw; } }
+@media (min-width: 3200px) { .site-header, .hero { padding-left: 38vw; padding-right: 38vw; } }
+
+@media (max-width: 767px) {
+  .site-nav { gap: 0.5rem 1.5rem; }
+  .site-social { gap: 1.5rem; }
+  .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 4vh; padding-bottom: 8vh; }
+  .hero-photo { max-width: 360px; margin: 0; }
+}
+
+/* Project / blog list entries */
+div.container.blog .entry {
+  padding: 1.5vh 0;
+}
+div.container.blog a.entry-title {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+div.container.blog a.entry-title:hover { color: var(--accent); text-decoration: underline; }
+div.container.blog p.entry-meta {
+  padding: 0.3vh 0 0;
+  font-size: 85%;
+  opacity: 0.75;
+}
+
+/* Landing hero fills the first screen; About sits below in Clarity's grey band */
+.hero { min-height: calc(100svh - 10vh - 3rem); } /* 10vh + 3rem ≈ header height */
+.about-band { background: #f6f6f6; padding: 8vh 0; }
+.about-band h1 { margin-top: 0; }
+
+/* Portfolio byline (excerpt) on project pages */
+div.container.blog#first-content .blog-intro p.abstract.excerpt { text-align: center; }

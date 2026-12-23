@@ -1,0 +1,27 @@
+---
+layout: clarity
+---
+{% include base_path %}
+<section class="container hero">
+  <div class="hero-text">
+    <h1 class="hero-title">{{ site.author.name }}</h1>
+    {% if page.role %}<p class="hero-role">{{ page.role }}</p>{% endif %}
+    {% assign parts = content | split: "<!--about-->" %}
+    {{ parts[0] }}
+    {% if parts[1] %}<a class="hero-button" href="#about">Read more <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>{% endif %}
+  </div>
+  {% if page.hero_image %}
+  <img class="hero-photo" src="{{ base_path }}{{ page.hero_image }}" alt="Photo of {{ site.author.name }}">
+  {% endif %}
+</section>
+
+{% if parts[1] %}
+<section class="about-band" id="about">
+  <div class="container blog main">
+    <h1>About me</h1>
+    {{ parts[1] }}
+  </div>
+</section>
+{% endif %}
+
+{% include home-sections.html %}

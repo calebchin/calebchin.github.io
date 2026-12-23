@@ -1,0 +1,29 @@
+---
+layout: clarity
+---
+{% include base_path %}
+<div class="container blog" id="first-content" style="background-color: #E0E4E6;">
+  <div class="blog-title no-cover">
+    <div class="blog-intro">
+      <div>
+        <h1 class="title">{{ page.title }}</h1>
+        {% if page.citation %}<p class="abstract">{{ page.citation }}</p>
+        {% elsif page.excerpt and page.collection == "portfolio" %}<p class="abstract excerpt">{{ page.excerpt | strip_html }}</p>{% endif %}
+        {% if page.paperurl or page.codeurl or page.posterurl %}
+        <div class="info"><div>
+          {% if page.paperurl %}<a href="{{ page.paperurl }}" class="button icon" style="background-color: rgba(255, 255, 255, 0.2)">Paper <i class="fa-regular fa-file-lines"></i></a>{% endif %}
+          {% if page.codeurl %}<a href="{{ page.codeurl }}" class="button icon" style="background-color: rgba(255, 255, 255, 0.2)">Code <i class="fa-brands fa-github"></i></a>{% endif %}
+          {% if page.posterurl %}<a href="{{ page.posterurl | relative_url }}" class="button icon" style="background-color: rgba(255, 255, 255, 0.2)">Poster <i class="fa-regular fa-image"></i></a>{% endif %}
+        </div></div>
+        {% endif %}
+      </div>
+      {% if page.venue or page.collection == "posts" %}
+      <div class="info"><p>{% if page.venue %}{{ page.venue }} / {% endif %}{{ page.date | date: "%B %Y" }}</p></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="container blog main first">
+  {{ content }}
+</div>

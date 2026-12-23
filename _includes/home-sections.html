@@ -1,0 +1,31 @@
+{% include base_path %}
+<div class="container blog main" id="projects">
+  <h1>Projects</h1>
+  {% assign projects = site.publications | reverse | concat: site.portfolio %}
+  {% for item in projects %}
+  <div class="entry">
+    <a class="entry-title" href="{{ base_path }}{{ item.url }}">{{ item.title }}</a>
+    {% if item.venue %}<p class="entry-meta">{{ item.venue }} · {{ item.date | date: "%Y" }}</p>{% endif %}
+    {% if item.excerpt and item.collection == "portfolio" %}<p class="entry-meta">{{ item.excerpt | strip_html }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+{% if site.show_blog %}
+<div class="container blog main" id="blog">
+  <h1>Blog</h1>
+  {% for post in site.posts %}
+  <div class="entry">
+    <a class="entry-title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
+    <p class="entry-meta">{{ post.date | date: "%B %-d, %Y" }}</p>
+  </div>
+  {% else %}
+  <p>Coming soon.</p>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="container blog main" id="cv">
+  <h1>CV</h1>
+  <p><a href="{{ base_path }}/cv/">View my full CV &rarr;</a></p>
+</div>

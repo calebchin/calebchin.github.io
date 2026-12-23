@@ -1,0 +1,38 @@
+{% include base_path %}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include seo.html %}
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ base_path }}/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ base_path }}/images/favicon-16x16.png">
+  <link rel="icon" href="{{ base_path }}/images/favicon.ico">
+  <link rel="manifest" href="{{ base_path }}/images/manifest.json">
+  <link rel="stylesheet" href="{{ base_path }}/assets/clarity/stylesheets/main_free.css">
+  <link rel="stylesheet" href="{{ base_path }}/assets/clarity/stylesheets/clarity.css">
+  <link rel="stylesheet" href="{{ base_path }}/assets/clarity/fontawesome-free-7.2.0-web/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/styles/foundation.min.css">
+  <link rel="stylesheet" href="{{ base_path }}/assets/clarity/site.css">
+  <script src="{{ base_path }}/assets/clarity/scripts/navbar.js"></script>
+</head>
+<body>
+{% include clarity-header.html %}
+{{ content }}
+
+  <footer>
+    <div class="container">
+      <p>
+        This website is built on the <a href="https://shikun.io/projects/clarity">Clarity Template</a>, designed by <a href="https://shikun.io/">Shikun Liu</a>.
+        Powered by <a href="https://jekyllrb.com">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>.<br>
+        Last updated {{ site.time | date: "%B %Y" }}.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.1/highlight.min.js"></script>
+  <script>hljs.initHighlightingOnLoad();</script>
+  <script src="{{ base_path }}/assets/clarity/scripts/main.js"></script>
+</body>
+</html>

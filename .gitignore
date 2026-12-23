@@ -18,6 +18,10 @@ package-lock.json
 
 # Ignore folders related to IDEs
 .vscode/
+.claude/
 
 # Ignore files created by MacOS
 .DS_Store
+
+# Upstream Clarity Template clone, kept locally for reference (assets vendored in assets/clarity/)
+clarity-template/
